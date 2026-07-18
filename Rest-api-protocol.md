@@ -58,7 +58,7 @@ Downloads list of games (id, title, price, is on wishlist).
 
 ### Error Responses (Błędy)
 
-```
+```json
 {
   "success": false,
   "error": "INVALID_QUERY_PARAMETER",
