@@ -1,119 +1,116 @@
-## GET /api/games
+## POST /api/games
 
 Downloads list of games (id, title, price, is on wishlist).
 
 ### Request
 
 - **Query Parameters:**
-  | Parametr | Typ | Opis |
-  | :--- | :--- | :--- |
-  | `page` | Integer \ null | Page number |
-  | `limit` | Integer \ null | Amout of games per page |
-  | `name` | String \ null | game name / part of name |
-  | `maxPrice` | Decimal \ null | Upper limit of games prices |
-  | `languages` | String list | list of languages|
-  | `categories` | String list | list of categories |
-  | `genres` | String list | List of genres |
 
-- Response (200 OK)
+  | Parameter                | Type                                                                       | Description                        |
+  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
+  | `page`                   | Integer \| None                                                            | Page number                        |
+  | `filters.name`           | String \| None                                                             | Game name / part of name           |
+  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
+  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
+  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
+  | `filters.languages`      | String list \| None                                                        | List of languages                  |
+  | `filters.tags`           | String list \| None                                                        | List of tags                       |
 
-```json
-{
-  "success": true,
-  "games": [
-    {
-      "id": "g-9842",
-      "title": "The Witcher 3: Wild Hunt",
-      "price": 129.99,
-      "currency": "PLN",
-      "isWishList": false,
-      "imgUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg?t=1782403733",
-      "steamUrl": "https://store.steampowered.com/app/1465360/SnowRunner/"
-    },
-    {
-      "id": "g-1105",
-      "title": "Cyberpunk 2077",
-      "price": 199.9,
-      "currency": "PLN",
-      "isWishList": false,
-      "imgUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg?t=1782403733",
-      "steamUrl": "https://store.steampowered.com/app/1465360/SnowRunner/"
-    },
-    {
-      "id": "g-3341",
-      "title": "Hades II",
-      "price": 138.5,
-      "currency": "PLN",
-      "isWishList": false,
-      "imgUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg?t=1782403733",
-      "steamUrl": "https://store.steampowered.com/app/1465360/SnowRunner/"
-    }
-  ],
-  "pagination": {
-    "currentPage": 1,
-    "totalPages": 4
-  }
-}
-```
+- **Response Fields:** (200 OK)
 
-### Error Responses (Błędy)
+  | Field                    | Type          | Description                                                          |
+  | :----------------------- | :------------ | :------------------------------------------------------------------- |
+  | `success`                | True          | Indicates whether the request succeeded. Value is `True` on success. |
+  | `games`                  | Array\<Game\> | List of games                                                        |
+  | `games[].id`             | String        | Unique game identifier                                               |
+  | `games[].title`          | String        | Game title                                                           |
+  | `games[].price`          | Decimal       | Game price                                                           |
+  | `games[].currency`       | String        | Price currency                                                       |
+  | `games[].isWishList`     | Boolean       | Whether the game is on the wishlist                                  |
+  | `games[].imgUrl`         | String        | Game image URL                                                       |
+  | `games[].steamUrl`       | String        | Game's Steam page URL                                                |
+  | `pagination.currentPage` | Integer       | Current page number                                                  |
+  | `pagination.totalPages`  | Integer       | Total number of pages                                                |
 
-```json
-{
-  "success": false,
-  "error": "INVALID_QUERY_PARAMETER",
-  "message": "The parameter 'maxPrice' must be a valid decimal number."
-}
-```
+## POST /api/library
+
+Downloads list of games from users library (id, title, price, is on wishlist).
+
+### Request
+
+- **Query Parameters:**
+
+  | Parameter                | Type                                                                       | Description                        |
+  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
+  | `type`                   | "all" \| "hidden" \| "wishlist"                                            | status of the game in library      |
+  | `page`                   | Integer \| None                                                            | Page number                        |
+  | `filters.name`           | String \| None                                                             | Game name / part of name           |
+  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
+  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
+  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
+  | `filters.languages`      | String list \| None                                                        | List of languages                  |
+  | `filters.tags`           | String list \| None                                                        | List of tags                       |
+
+- **Response Fields:** (200 OK)
+
+  | Field                    | Type          | Description                                                          |
+  | :----------------------- | :------------ | :------------------------------------------------------------------- |
+  | `success`                | True          | Indicates whether the request succeeded. Value is `True` on success. |
+  | `games`                  | Array\<Game\> | List of games                                                        |
+  | `games[].id`             | String        | Unique game identifier                                               |
+  | `games[].title`          | String        | Game title                                                           |
+  | `games[].price`          | Decimal       | Game price                                                           |
+  | `games[].currency`       | String        | Price currency                                                       |
+  | `games[].isWishList`     | Boolean       | Whether the game is on the wishlist                                  |
+  | `games[].imgUrl`         | String        | Game image URL                                                       |
+  | `games[].steamUrl`       | String        | Game's Steam page URL                                                |
+  | `pagination.currentPage` | Integer       | Current page number                                                  |
+  | `pagination.totalPages`  | Integer       | Total number of pages                                                |
 
 ## POST /api/message
 
-Sends a question to chatbot
+Sends a question to the chatbot.
 
 - **Query Parameters:**
-  | Parametr | Typ | Opis |
+
+  | Parameter                | Type                                                                       | Description                        |
+  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
+  | `question`               | String                                                                     | User's question to the chatbot     |
+  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
+  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
+  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
+  | `filters.languages`      | String list \| None                                                        | List of languages                  |
+  | `filters.tags`           | String list \| None                                                        | List of tags                       |
+
+- **Response Fields:** (200 OK)
+
+  | Field                | Type          | Description                                                       |
+  | :------------------- | :------------ | :---------------------------------------------------------------- |
+  | `success`            | True          | Whether the request succeeded. Value is `True` in case of success |
+  | `response`           | String        | Chatbot's response                                                |
+  | `games`              | Array\<Game\> | List of recommended games                                         |
+  | `games[].id`         | String        | Unique game identifier                                            |
+  | `games[].title`      | String        | Game title                                                        |
+  | `games[].price`      | Decimal       | Game price                                                        |
+  | `games[].currency`   | String        | Price currency                                                    |
+  | `games[].isWishList` | Boolean       | Whether the game is on the wishlist                               |
+  | `games[].imgUrl`     | String        | Game image URL                                                    |
+  | `games[].steamUrl`   | String        | Game's Steam page URL                                             |
+
+## Error Responses
+
+- **Error Fields:**
+  | Field | Type | Description |
   | :--- | :--- | :--- |
-  | `question` | String | user's question to chatbot |
-  | `name` | String \ null | game name / part of name |
-  | `maxPrice` | Decimal \ null | Upper limit of games prices |
-  | `languages` | String list | list of languages|
-  | `categories` | String list | list of categories |
-  | `genres` | String list | List of genres |
-  - Response (Odpowiedź - 200 OK)
+  | `success` | False | It always returns `False` in case of an error. |
+  | `error` | String | Error code (e.g. `INVALID_QUERY_PARAMETER`) |
+  | `message` | String | Human-readable error description |
 
-```json
-{
-  "success": true,
-  "response": "This is the list of games that will suit you best:",
-  "games": [
-    {
-      "id": "g-9842",
-      "title": "The Witcher 3: Wild Hunt",
-      "price": 129.99,
-      "currency": "PLN",
-      "isWishList": false,
-      "imgUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg?t=1782403733",
-      "steamUrl": "https://store.steampowered.com/app/1465360/SnowRunner/"
-    },
-    {
-      "id": "g-1105",
-      "title": "Cyberpunk 2077",
-      "price": 199.9,
-      "currency": "PLN",
-      "isWishList": true,
-      "imgUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg?t=1782403733",
-      "steamUrl": "https://store.steampowered.com/app/1465360/SnowRunner/"
-    }
-  ]
-}
-```
+### Error codes
 
-### Error Responses (Błędy)
-
-```
-{
-  "success": false,
-  "error": "INVALID_QUERY_PARAMETER",
-  "message": "The parameter 'maxPrice' must be a valid decimal number."
-}
-```
+- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - desc
