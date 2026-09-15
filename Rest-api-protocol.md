@@ -1,116 +1,182 @@
-## POST /api/games
+# POST /api/games
 
-Downloads list of games (id, title, price, is on wishlist).
-
-### Request
+Pobiera listę gier (id, tytuł, cena, czy jest na liście życzeń).
 
 - **Query Parameters:**
 
-  | Parameter                | Type                                                                       | Description                        |
-  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
-  | `page`                   | Integer \| None                                                            | Page number                        |
-  | `filters.name`           | String \| None                                                             | Game name / part of name           |
-  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
-  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
-  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
-  | `filters.languages`      | String list \| None                                                        | List of languages                  |
-  | `filters.tags`           | String list \| None                                                        | List of tags                       |
+| Parameter                | Type                                                                      | Description |
+| :----------------------- | :------------------------------------------------------------------------ | :---------- |
+| `page`                   | Integer \                                                                 | None        |
+| `filters.name`           | String \                                                                  | None        |
+| `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \      | None        |
+| `filters.yearSpan.start` | Integer \                                                                 | None        |
+| `filters.yearSpan.end`   | Integer \                                                                 | None        |
+| `filters.languages`      | String list \                                                             | None        |
+| `filters.tags`           | String list \                                                             | None        |
+| `filters.sorting`        | ("accuracy", "releaseDate", "name", "priceAsc", "priceDesc", "rating") \  | None        |
 
 - **Response Fields:** (200 OK)
 
-  | Field                    | Type          | Description                                                          |
-  | :----------------------- | :------------ | :------------------------------------------------------------------- |
-  | `success`                | True          | Indicates whether the request succeeded. Value is `True` on success. |
-  | `games`                  | Array\<Game\> | List of games                                                        |
-  | `games[].id`             | String        | Unique game identifier                                               |
-  | `games[].title`          | String        | Game title                                                           |
-  | `games[].price`          | Decimal       | Game price                                                           |
-  | `games[].currency`       | String        | Price currency                                                       |
-  | `games[].isWishList`     | Boolean       | Whether the game is on the wishlist                                  |
-  | `games[].imgUrl`         | String        | Game image URL                                                       |
-  | `games[].steamUrl`       | String        | Game's Steam page URL                                                |
-  | `pagination.currentPage` | Integer       | Current page number                                                  |
-  | `pagination.totalPages`  | Integer       | Total number of pages                                                |
+| Field                    | Type          | Description                                                                   |
+| :----------------------- | :------------ | :---------------------------------------------------------------------------- |
+| `success`                | True          | Wskazuje, czy żądanie się powiodło. W przypadku powodzenia wartość to `True`. |
+| `games`                  | Array\<Game\> | Lista gier                                                                    |
+| `games[].id`             | String        | Unikalny identyfikator gry                                                    |
+| `games[].title`          | String        | Tytuł gry                                                                     |
+| `games[].price`          | Decimal       | Cena gry                                                                      |
+| `games[].currency`       | String        | Waluta ceny                                                                   |
+| `games[].isWishList`     | Boolean       | Czy gra znajduje się na liście życzeń                                         |
+| `games[].imgUrl`         | String        | URL obrazka gry                                                               |
+| `games[].steamUrl`       | String        | URL strony gry na Steam                                                       |
+| `pagination.currentPage` | Integer       | Numer bieżącej strony                                                         |
+| `pagination.totalPages`  | Integer       | Łączna liczba stron                                                           |
 
 ## POST /api/library
 
-Downloads list of games from users library (id, title, price, is on wishlist).
-
-### Request
+Pobiera listę gier z biblioteki użytkownika (id, tytuł, cena, czy jest na liście życzeń).
 
 - **Query Parameters:**
 
-  | Parameter                | Type                                                                       | Description                        |
-  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
-  | `type`                   | "all" \| "hidden" \| "wishlist"                                            | status of the game in library      |
-  | `page`                   | Integer \| None                                                            | Page number                        |
-  | `filters.name`           | String \| None                                                             | Game name / part of name           |
-  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
-  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
-  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
-  | `filters.languages`      | String list \| None                                                        | List of languages                  |
-  | `filters.tags`           | String list \| None                                                        | List of tags                       |
+| Parameter                | Type                                                                      | Description |
+| :----------------------- | :------------------------------------------------------------------------ | :---------- |
+| `type`                   | "all" \                                                                   | "hidden" \  |
+| `page`                   | Integer \                                                                 | None        |
+| `filters.name`           | String \                                                                  | None        |
+| `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \      | None        |
+| `filters.yearSpan.start` | Integer \                                                                 | None        |
+| `filters.yearSpan.end`   | Integer \                                                                 | None        |
+| `filters.languages`      | String list \                                                             | None        |
+| `filters.tags`           | String list \                                                             | None        |
+| `filters.sorting`        | ("accuracy", "releaseDate", "name", "priceAsc", "priceDesc", "rating") \  | None        |
 
 - **Response Fields:** (200 OK)
 
-  | Field                    | Type          | Description                                                          |
-  | :----------------------- | :------------ | :------------------------------------------------------------------- |
-  | `success`                | True          | Indicates whether the request succeeded. Value is `True` on success. |
-  | `games`                  | Array\<Game\> | List of games                                                        |
-  | `games[].id`             | String        | Unique game identifier                                               |
-  | `games[].title`          | String        | Game title                                                           |
-  | `games[].price`          | Decimal       | Game price                                                           |
-  | `games[].currency`       | String        | Price currency                                                       |
-  | `games[].isWishList`     | Boolean       | Whether the game is on the wishlist                                  |
-  | `games[].imgUrl`         | String        | Game image URL                                                       |
-  | `games[].steamUrl`       | String        | Game's Steam page URL                                                |
-  | `pagination.currentPage` | Integer       | Current page number                                                  |
-  | `pagination.totalPages`  | Integer       | Total number of pages                                                |
+| Field                    | Type          | Description                                                                   |
+| :----------------------- | :------------ | :---------------------------------------------------------------------------- |
+| `success`                | True          | Wskazuje, czy żądanie się powiodło. W przypadku powodzenia wartość to `True`. |
+| `games`                  | Array\<Game\> | Lista gier                                                                    |
+| `games[].id`             | String        | Unikalny identyfikator gry                                                    |
+| `games[].title`          | String        | Tytuł gry                                                                     |
+| `games[].price`          | Decimal       | Cena gry                                                                      |
+| `games[].currency`       | String        | Waluta ceny                                                                   |
+| `games[].isWishList`     | Boolean       | Czy gra znajduje się na liście życzeń                                         |
+| `games[].imgUrl`         | String        | URL obrazka gry                                                               |
+| `games[].steamUrl`       | String        | URL strony gry na Steam                                                       |
+| `pagination.currentPage` | Integer       | Numer bieżącej strony                                                         |
+| `pagination.totalPages`  | Integer       | Łączna liczba stron                                                           |
 
 ## POST /api/message
 
-Sends a question to the chatbot.
+Wysyła pytanie do chatbota.
 
 - **Query Parameters:**
 
-  | Parameter                | Type                                                                       | Description                        |
-  | :----------------------- | :------------------------------------------------------------------------- | :--------------------------------- |
-  | `question`               | String                                                                     | User's question to the chatbot     |
-  | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \| None | Upper limit of games prices.       |
-  | `filters.yearSpan.start` | Integer \| None                                                            | Lower bound of games release year. |
-  | `filters.yearSpan.end`   | Integer \| None                                                            | Upper bound of games release year. |
-  | `filters.languages`      | String list \| None                                                        | List of languages                  |
-  | `filters.tags`           | String list \| None                                                        | List of tags                       |
+| Parameter                | Type                                                                  | Description                     |
+| :----------------------- | :-------------------------------------------------------------------- | :------------------------------ |
+| `question`               | String                                                                | Pytanie użytkownika do chatbota |
+| `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \  | None                            |
+| `filters.yearSpan.start` | Integer \                                                             | None                            |
+| `filters.yearSpan.end`   | Integer \                                                             | None                            |
+| `filters.languages`      | String list \                                                         | None                            |
+| `filters.tags`           | String list \                                                         | None                            |
 
 - **Response Fields:** (200 OK)
 
-  | Field                | Type          | Description                                                       |
-  | :------------------- | :------------ | :---------------------------------------------------------------- |
-  | `success`            | True          | Whether the request succeeded. Value is `True` in case of success |
-  | `response`           | String        | Chatbot's response                                                |
-  | `games`              | Array\<Game\> | List of recommended games                                         |
-  | `games[].id`         | String        | Unique game identifier                                            |
-  | `games[].title`      | String        | Game title                                                        |
-  | `games[].price`      | Decimal       | Game price                                                        |
-  | `games[].currency`   | String        | Price currency                                                    |
-  | `games[].isWishList` | Boolean       | Whether the game is on the wishlist                               |
-  | `games[].imgUrl`     | String        | Game image URL                                                    |
-  | `games[].steamUrl`   | String        | Game's Steam page URL                                             |
+| Field                | Type          | Description                                                        |
+| :------------------- | :------------ | :----------------------------------------------------------------- |
+| `success`            | True          | Czy żądanie się powiodło. W przypadku powodzenia wartość to `True` |
+| `response`           | String        | Odpowiedź chatbota                                                 |
+| `games`              | Array\<Game\> | Lista rekomendowanych gier                                         |
+| `games[].id`         | String        | Unikalny identyfikator gry                                         |
+| `games[].title`      | String        | Tytuł gry                                                          |
+| `games[].price`      | Decimal       | Cena gry                                                           |
+| `games[].currency`   | String        | Waluta ceny                                                        |
+| `games[].isWishList` | Boolean       | Czy gra znajduje się na liście życzeń                              |
+| `games[].imgUrl`     | String        | URL obrazka gry                                                    |
+| `games[].steamUrl`   | String        | URL strony gry na Steam                                            |
+
+## POST /api/registration
+
+Wysyła dane niezbędne do rejestracji
+
+- **Query Parameters:**
+
+| Parameter  | Type   | Description          |
+| :--------- | :----- | :------------------- |
+| `email`    | String | email użytkownika    |
+| `password` | String | hasło użytkownika    |
+| `steamid`  | String | steam ID użytkownika |
+
+- **Response Fields:** (200 OK)
+
+| Field     | Type | Description                                                        |
+| :-------- | :--- | :----------------------------------------------------------------- |
+| `success` | True | Czy żądanie się powiodło. W przypadku powodzenia wartość to `True` |
+
+## POST /api/login
+
+Wysyła dane niezbędne do logowania
+
+- **Query Parameters:**
+
+| Parameter  | Type   | Description       |
+| :--------- | :----- | :---------------- |
+| `email`    | String | email użytkownika |
+| `password` | String | hasło użytkownika |
+
+- **Response Fields:** (200 OK)
+
+| Field     | Type | Description                                                        |
+| :-------- | :--- | :----------------------------------------------------------------- |
+| `success` | True | Czy żądanie się powiodło. W przypadku powodzenia wartość to `True` |
+
+## POST /api/newpass
+
+Wysyła nowe hasło użytkownika
+
+- **Query Parameters:**
+
+| Parameter  | Type   | Description            |
+| :--------- | :----- | :--------------------- |
+| `password` | String | nowe hasło użytkownika |
+
+- **Response Fields:** (200 OK)
+
+| Field     | Type | Description                                                        |
+| :-------- | :--- | :----------------------------------------------------------------- |
+| `success` | True | Czy żądanie się powiodło. W przypadku powodzenia wartość to `True` |
+
+## POST /api/newid
+
+Wysyła nowe steam id użytkownika
+
+- **Query Parameters:**
+
+| Parameter | Type   | Description               |
+| :-------- | :----- | :------------------------ |
+| `steamid` | String | nowe steam id użytkownika |
+
+- **Response Fields:** (200 OK)
+
+| Field     | Type | Description                                                        |
+| :-------- | :--- | :----------------------------------------------------------------- |
+| `success` | True | Czy żądanie się powiodło. W przypadku powodzenia wartość to `True` |
 
 ## Error Responses
 
 - **Error Fields:**
-  | Field | Type | Description |
-  | :--- | :--- | :--- |
-  | `success` | False | It always returns `False` in case of an error. |
-  | `error` | String | Error code (e.g. `INVALID_QUERY_PARAMETER`) |
-  | `message` | String | Human-readable error description |
+
+| Field     | Type   | Description                               |
+| :-------- | :----- | :---------------------------------------- |
+| `success` | False  | W przypadku błędu zawsze zwraca `False`.  |
+| `error`   | String | Kod błędu (np. `INVALID_QUERY_PARAMETER`) |
+| `message` | String | Czytelny dla człowieka opis błędu         |
 
 ### Error codes
 
-- INVALID_QUERY_PARAMETER - desc
-- INVALID_QUERY_PARAMETER - desc
-- INVALID_QUERY_PARAMETER - desc
-- INVALID_QUERY_PARAMETER - desc
-- INVALID_QUERY_PARAMETER - desc
-- INVALID_QUERY_PARAMETER - desc
+- INVALID_QUERY_PARAMETER - opis
+- INVALID_QUERY_PARAMETER - opis
+- INVALID_QUERY_PARAMETER - opis
+- INVALID_QUERY_PARAMETER - opis
+- INVALID_QUERY_PARAMETER - opis
+- INVALID_QUERY_PARAMETER - opis
