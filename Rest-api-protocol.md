@@ -6,13 +6,13 @@ Pobiera listę gier (id, tytuł, cena, czy jest na liście życzeń).
 
 | Parameter                | Type                                                                      | Description |
 | :----------------------- | :------------------------------------------------------------------------ | :---------- |
-| `page`                   | Integer                                                                  | None        |
-| `filters.name`           | String                                                                   | None        |
-| `filters.maxPrice`       | (0, 5, 10, 20, 50, None) \| None        |
-| `filters.yearSpan.start` | Integer                                                                  | None        |
-| `filters.yearSpan.end`   | Integer                                                                  | None        |
-| `filters.languages`      | String list                                                              | None        |
-| `filters.tags`           | String list                                                              | None        |
+| `page`                   | Integer                                                                   | None        |
+| `filters.name`           | String                                                                    | None        |
+| `filters.maxPrice`       | (0, 5, 10, 20, 50, None) \| None                                          |
+| `filters.yearSpan.start` | Integer                                                                   | None        |
+| `filters.yearSpan.end`   | Integer                                                                   | None        |
+| `filters.languages`      | String list                                                               | None        |
+| `filters.tags`           | String list                                                               | None        |
 | `filters.sorting`        | ("accuracy", "releaseDate", "name", "priceAsc", "priceDesc", "rating") \  | None        |
 
 - **Response Fields:** (200 OK)
@@ -39,7 +39,7 @@ Pobiera listę gier z biblioteki użytkownika (id, tytuł, cena, czy jest na li�
 
 | Parameter                | Type                                                                      | Description |
 | :----------------------- | :------------------------------------------------------------------------ | :---------- |
-| `type`                   | "all" \                                                                   | "hidden" \  |
+| `type`                   | "all" . "hidden" / "wishlist"                                             | None        |
 | `page`                   | Integer \                                                                 | None        |
 | `filters.name`           | String \                                                                  | None        |
 | `filters.maxPrice`       | ("Free","under 5$","under 10$","under 20$","under 50$","No limit") \      | None        |
