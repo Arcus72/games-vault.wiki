@@ -26,6 +26,7 @@ Pobiera listę gier (id, tytuł, cena, czy jest na liście życzeń).
 | `games[].price`          | Decimal       | Cena gry                                                                      |
 | `games[].currency`       | String        | Waluta ceny                                                                   |
 | `games[].isWishList`     | Boolean       | Czy gra znajduje się na liście życzeń                                         |
+| `games[].isHidden`     | Boolean       | Czy gra jest ukryta                                      |
 | `games[].imgUrl`         | String        | URL obrazka gry                                                               |
 | `games[].steamUrl`       | String        | URL strony gry na Steam                                                       |
 | `pagination.currentPage` | Integer       | Numer bieżącej strony                                                         |
@@ -60,6 +61,7 @@ Pobiera listę gier z biblioteki użytkownika (id, tytuł, cena, czy jest na li�
 | `games[].price`          | Decimal       | Cena gry                                                                      |
 | `games[].currency`       | String        | Waluta ceny                                                                   |
 | `games[].isWishList`     | Boolean       | Czy gra znajduje się na liście życzeń                                         |
+| `games[].isHidden`     | Boolean       | Czy gra jest ukryta                                      |
 | `games[].imgUrl`         | String        | URL obrazka gry                                                               |
 | `games[].steamUrl`       | String        | URL strony gry na Steam                                                       |
 | `pagination.currentPage` | Integer       | Numer bieżącej strony                                                         |
